@@ -30,7 +30,25 @@ export default function Navbar() {
             </Link>
           ))}
         </div>
+        <div className="md:hidden" onClick={() => setOpen(!open)}>
+          {open ? <FiX size={24} /> : <FiMenu size={24} />}
+        </div>
       </div>
+
+         {open && (
+  <div className="md:hidden bg-black text-white flex flex-col gap-4 p-4 border-t absolute top-full w-full">
+    {links.map((link) => (
+      <Link
+        key={link.name}
+        to={link.path}
+        onClick={() => setOpen(false)}
+      >
+        {link.name}
+      </Link>
+    ))}
+  </div>
+)}
+
     </nav>
   )
 }
